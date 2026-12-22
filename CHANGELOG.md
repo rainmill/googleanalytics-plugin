@@ -7,6 +7,10 @@ bump is breaking and a patch is additive.
 
 ## [Unreleased]
 
+### Breaking
+
+- Requires Laterite 0.13: the plugin declares itself in `plugin.yaml` and lists its versions in `updates/version.yaml`.
+
 ### Added
 
 - First cut. Google Analytics 4 on the report dashboards through the Data API, with a shipped dashboard and a connection test, and a tracker component whose consent is left to the site: none, wait for a grant, or Google Consent Mode v2.

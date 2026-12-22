@@ -40,18 +40,19 @@ pub fn module() -> Box<dyn Module> {
 /// The Google Analytics plugin.
 pub struct GoogleAnalyticsModule;
 
+/// What `plugin.yaml` declares: the id, the name and what the plugin needs.
+fn manifest() -> &'static laterite_core::manifest::Manifest {
+    laterite_core::manifest!()
+}
+
 #[laterite_core::strata::async_trait]
 impl Module for GoogleAnalyticsModule {
     fn id(&self) -> ModuleId {
-        ModuleId::new(MODULE_ID)
+        manifest().id()
     }
 
-    fn requires(&self) -> &'static [ModuleId] {
-        const REQUIRES: &[ModuleId] = &[
-            ModuleId::new("rainmill.vault"),
-            ModuleId::new("rainmill.reporting"),
-        ];
-        REQUIRES
+    fn manifest(&self) -> Option<&'static laterite_core::manifest::Manifest> {
+        Some(manifest())
     }
 
     fn register(&self, registry: &mut Registry) {
