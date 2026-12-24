@@ -14,7 +14,7 @@ mod tracker;
 use std::sync::Arc;
 
 use laterite_admin::form::FormField;
-use laterite_admin::{AdminRegistry, Permission};
+use laterite_admin::AdminRegistry;
 use laterite_core::serde_json::json;
 use laterite_core::{t, Module, ModuleId, Registry};
 use rainmill_reporting::{DashboardReg, DataSourceReg};
@@ -56,14 +56,6 @@ impl Module for GoogleAnalyticsModule {
     }
 
     fn register(&self, registry: &mut Registry) {
-        registry.add_permission(
-            Permission::new(
-                VIEW,
-                t!("Read the Google Analytics reports"),
-                t!("Google Analytics"),
-            )
-            .roles([laterite_admin::ROLE_ADMIN]),
-        );
         registry.add(
             KindReg::new(KIND, t!("Google Analytics"))
                 .category(rainmill_vault::Category::Data)

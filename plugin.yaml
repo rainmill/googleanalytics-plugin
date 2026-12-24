@@ -6,3 +6,7 @@ homepage: https://github.com/rainmill/googleanalytics-plugin
 license: MIT OR Apache-2.0
 requires:
   plugins: [rainmill.vault, rainmill.reporting]
+permissions:
+  rainmill.googleanalytics.view:
+    label: Read the Google Analytics reports
+    roles: [admin]
